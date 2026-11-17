@@ -1,6 +1,6 @@
 cask "prunr" do
-  version "0.1.5-alpha.24,25"
-  sha256 "676b04b64494cefce12f1fcd0e039bc2faf9bec97abdbccaf8b1b471cb24ac57"
+  version "0.1.5-alpha.25,26"
+  sha256 "6cd161f8027ab71e11c0966ea00806e878b00655a17a34c3a37aa1eb2d4a7ece"
 
   url "https://github.com/merlinkraemer/prunr/releases/download/v#{version.csv.first}/Prunr-#{version.csv.first}-build#{version.csv.second}-macos.dmg"
   name "Prunr"
