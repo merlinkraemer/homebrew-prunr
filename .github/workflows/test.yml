@@ -6,6 +6,8 @@ on:
 jobs:
   cask:
     runs-on: macos-latest
+    env:
+      HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
     steps:
       - name: Install the way a user does
         run: brew install --cask merlinkraemer/prunr/prunr
