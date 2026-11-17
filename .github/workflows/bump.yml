@@ -1,0 +1,34 @@
+name: bump
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update the cask to the latest release
+        id: update
+        run: |
+          set -euo pipefail
+          dmg=$(gh api repos/merlinkraemer/prunr/releases/latest --jq '[.assets[].name | select(test("^Prunr-.+-build[0-9]+-macos\\.dmg$"))][0]')
+          [ -n "$dmg" ] || { echo "no DMG in latest release"; exit 1; }
+          version=$(sed -E 's/^Prunr-(.+)-build([0-9]+)-macos\.dmg$/\1,\2/' <<<"$dmg")
+          tag="v${version%,*}"
+          sha=$(curl -fsSL "https://github.com/merlinkraemer/prunr/releases/download/$tag/$dmg" | sha256sum | cut -d' ' -f1)
+          sed -i -E "s/^  version \".*\"/  version \"$version\"/; s/^  sha256 \".*\"/  sha256 \"$sha\"/" Casks/prunr.rb
+          if git diff --quiet; then echo "up to date: $version"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "prunr $version"
+          git push
+          echo "bumped=true" >> "$GITHUB_OUTPUT"
+      - name: Test the new cask
+        if: steps.update.outputs.bumped == 'true'
+        run: gh workflow run test.yml --ref main
