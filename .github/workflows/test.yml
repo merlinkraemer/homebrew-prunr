@@ -1,0 +1,20 @@
+name: test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  cask:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tap this checkout
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/merlinkraemer"
+          ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/merlinkraemer/homebrew-prunr"
+      - run: brew style merlinkraemer/prunr
+      - run: brew audit --cask --strict --online merlinkraemer/prunr/prunr
+      - run: brew livecheck --cask merlinkraemer/prunr/prunr
+      - run: brew install --cask merlinkraemer/prunr/prunr
+      - run: test -d /Applications/Prunr.app
+      - run: brew uninstall --cask --zap merlinkraemer/prunr/prunr
