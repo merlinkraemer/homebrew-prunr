@@ -2,13 +2,14 @@ cask "prunr" do
   version "0.1.5-alpha.25,26"
   sha256 "6cd161f8027ab71e11c0966ea00806e878b00655a17a34c3a37aa1eb2d4a7ece"
 
-  url "https://github.com/merlinkraemer/prunr/releases/download/v#{version.csv.first}/Prunr-#{version.csv.first}-build#{version.csv.second}-macos.dmg"
+  url "https://prunr-web.vercel.app/api/download?src=brew&v=#{version.csv.first}&b=#{version.csv.second}",
+      verified: "prunr-web.vercel.app/api/download"
   name "Prunr"
   desc "Menu bar app that shows what is filling your disk"
   homepage "https://github.com/merlinkraemer/prunr"
 
   livecheck do
-    url :url
+    url "https://github.com/merlinkraemer/prunr"
     regex(/^Prunr[._-]v?(\d+(?:\.\d+)+(?:-[a-z]+\.\d+)?)[._-]build(\d+)[._-]macos\.dmg$/i)
     strategy :github_latest do |json, regex|
       json["assets"]&.map do |asset|
