@@ -9,6 +9,12 @@ jobs:
     env:
       HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
     steps:
+      - name: Tap at the commit under test
+        run: |
+          brew tap merlinkraemer/prunr
+          tap="$(brew --repo merlinkraemer/prunr)"
+          git -C "$tap" fetch -q origin "$GITHUB_SHA"
+          git -C "$tap" checkout -q "$GITHUB_SHA"
       - name: Install the way a user does
         run: brew install --cask merlinkraemer/prunr/prunr
       - run: test -d /Applications/Prunr.app
