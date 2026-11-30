@@ -1,6 +1,6 @@
 cask "prunr" do
-  version "0.1.5-alpha.27,28"
-  sha256 "7203273daf05cb1823c8d53224c616d52d88b80fe7e59446a9d89f01f8a5af63"
+  version "0.1.5-alpha.28,29"
+  sha256 "3fb697b5252426f0c4fbc4a5313369d5132b529e8d02326e1d185be0abd0966a"
 
   url "https://prunr-web.vercel.app/api/download?src=brew&v=#{version.csv.first}&b=#{version.csv.second}",
       verified: "prunr-web.vercel.app/api/download"
